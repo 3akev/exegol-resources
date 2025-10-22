@@ -1,0 +1,27 @@
+# Config file dedicated to the user's personal zshrc profile shared between all exegol containers.
+# This file is sourced in /root/.zshrc file.
+# Alternatively, the /opt/my-resources/setup/load_user_setup.sh file can be used to operate the change once (instead of sourcing a file for each zsh instance)
+
+export EDITOR=nvim
+export KITTY_INSTALLATION_DIR=/opt/my-resources/opt/kitty_src
+
+export PATH=$PATH:$HOME/.local/share/nvim/mason/bin
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+
+if alias ghidra &>/dev/null; then
+    unalias ghidra
+fi
+
+function launch() {
+  nohup $* >/dev/null 2>/dev/null & disown
+}
+
+if test -n "$KITTY_INSTALLATION_DIR"; then
+    export KITTY_SHELL_INTEGRATION="enabled"
+    autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+    kitty-integration
+    unfunction kitty-integration
+fi
+
+# fix for binaryninja
+chmod g=rwx /tmp

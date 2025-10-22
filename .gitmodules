@@ -1,0 +1,4 @@
+[submodule "setup/nvim"]
+	path = setup/nvim
+	url = git@github.com:3akev/lazyvim.git
+	branch = exegol

@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Find the argument containing '@' and assign it to host
+for arg in "$@"; do
+	if echo "$arg" | grep -q '@'; then
+		host="$arg"
+		break
+	fi
+done
+
+if [ -z "$host" ]; then
+	echo "Error: No host specified with @ symbol" >&2
+	exit 1
+fi
+
+user="${host%@*}"
+
+# Build the command array
+cmd_args=()
+
+for arg in "$@"; do
+	if [[ "$arg" = "ssh" ]]; then
+		cmd_args+=(scp -o "StrictHostKeyChecking=no")
+	elif [[ "$arg" = "-p" ]]; then
+		cmd_args+=(-P)
+	else
+		cmd_args+=("$arg")
+	fi
+done
+
+echo sshpass -p "$user" "${cmd_args[@]}"
+sshpass -p "$user" "${cmd_args[@]}"

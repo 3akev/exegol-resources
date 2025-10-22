@@ -1,0 +1,13 @@
+#!/bin/sh
+
+HOST="https://www.aperisolve.com"
+ARGC=$#
+EXPECTED_ARGS=1
+
+if [ $# -eq $EXPECTED_ARGS ]; then
+	P=$(realpath "$1")                                                               # Get File Path Browser
+	REPHASH=$(curl -s -F image=@"$P" $HOST/upload | jq .submission_hash | tr -d '"') # Upload and get hash
+	firefox $HOST/"$REPHASH"                                                         # Open Browser
+else
+	echo "[?] Usage: aperisolve <file>"
+fi

@@ -1,0 +1,7 @@
+# Config file dedicated to the user's personal history shared between all exegol containers
+
+ipython
+binaryninja
+launch firefox
+launch binaryninja
+binwalk -e --dd='.*' file

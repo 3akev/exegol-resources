@@ -1,0 +1,4 @@
+#!/bin/sh
+
+here=$(dirname "$(readlink -f "$0")")
+QT_QPA_PLATFORM_PLUGIN_PATH=/opt/my-resources/binaryninja/ runuser -u user "${here}"/../opt/binaryninja/binaryninja $* &
