@@ -1,5 +1,11 @@
 {
   "policies": {
+    "Homepage": {
+      "URL": "http://duckduckgo.com/",
+      "Locked": false,
+      "Additional": [],
+      "StartPage": "previous-session"
+    },
     "SearchEngines": {
       "Default": "DuckDuckGo"
     },
